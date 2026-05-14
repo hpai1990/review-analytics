@@ -15,7 +15,7 @@ import {
     FolderGit2,
     Users
 } from "lucide-react";
-
+import logo from '../assets/codemedic-icon.png';
 import './Dashboard.css';
 export const Dashboard = () => {
     const data = [
@@ -26,11 +26,11 @@ export const Dashboard = () => {
         { name: 'Jun 9', coins: 890 },
     ];
     const repositoryData = [
-        { name: "frontend-web", value: 1856, color: "#f163a1", fill: "#f163a1" },
-        { name: "backend-api", value: 1247, color: "#3B82F6", fill: "#3B82F6" },
-        { name: "mobile-app", value: 856, color: "#22C55E", fill: "#22C55E" },
-        { name: "data-pipeline", value: 497, color: "#FACC15", fill: "#FACC15" },
-        { name: "other", value: 400, color: "#D1D5DB", fill: "#D1D5DB" },
+        { name: "frontend-web", value: 1856, fill: "#F59E0B" },
+        { name: "backend-api", value: 1247, fill: "#00D4FF" },
+        { name: "mobile-app", value: 856, fill: "#00E5B0" },
+        { name: "data-pipeline", value: 497, fill: "#cfe33c" },
+        { name: "other", value: 400, fill: "#8B5CF6" },
     ];
     const stats = [
         {
@@ -130,13 +130,17 @@ export const Dashboard = () => {
     ];
 
     return (
-        <div className="min-h-screen bg-[#f7f8fc] flex text-slate-800">
+        <div className="min-h-screen bg-[#0B1120] flex text-slate-200">
             {/* Sidebar */}
-            <aside className="w-72 bg-gradient-to-b from-[#08142f] to-[#091225] text-white flex flex-col justify-between p-6">
+            <aside className="w-72 bg-gradient-to-b from-[#020617] to-[#0F172A] border-r border-slate-800 text-white flex flex-col justify-between p-6">
                 <div>
                     <div className="flex items-center gap-3 mb-12">
-                        <div className="h-11 w-11 rounded-full bg-yellow-400 flex items-center justify-center text-black font-bold">
-                            B
+                        <div className="h-12 w-12 rounded-2xl bg-black flex items-center justify-center overflow-hidden shadow-lg shadow-black/20">
+                            <img
+                                src={logo}
+                                alt="CodeMedic Logo"
+                                className="h-full w-full object-cover rounded-full"
+                            />
                         </div>
                         <div>
                             <h1 className="text-2xl font-bold">CodeMedic</h1>
@@ -157,7 +161,7 @@ export const Dashboard = () => {
                                         key={item.name}
                                         className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl transition-all ${index === 0
                                             ? "bg-indigo-600 shadow-lg shadow-indigo-600/30"
-                                            : "hover:bg-white/5"
+                                            : "hover:bg-slate-800"
                                             }`}
                                     >
                                         <Icon size={20} />
@@ -202,20 +206,20 @@ export const Dashboard = () => {
             </aside>
 
             {/* Main Content */}
-            <main className="flex-1 p-8 overflow-y-auto">
+            <main className="flex-1 p-8 overflow-y-auto bg-[#0F172A]">
                 <div className="flex items-start justify-between mb-8">
                     <div>
-                        <h2 className="text-5xl font-bold tracking-tight">Analytics</h2>
+                        <h2 className="text-5xl font-bold tracking-tight text-white">Analytics</h2>
                         <p className="text-slate-500 mt-2 text-lg">
                             Overview of PR reviews and Token $ usage
                         </p>
                     </div>
 
                     <div className="flex items-center gap-4">
-                        <button className="bg-white border border-slate-200 rounded-2xl px-5 py-3 shadow-sm text-slate-600">
+                        <button className="bg-slate-900 border border-slate-700 text-slate-300 rounded-2xl px-5 py-3 shadow-xl text-slate-400">
                             May 12 – Jun 11, 2024
                         </button>
-                        <button className="h-12 w-12 rounded-2xl border border-slate-200 bg-white shadow-sm flex items-center justify-center">
+                        <button className="bg-slate-900 h-12 w-12 rounded-2xl border border-slate-700 shadow-xl flex items-center justify-center">
                             ↻
                         </button>
                     </div>
@@ -226,7 +230,7 @@ export const Dashboard = () => {
                     {stats.map((stat) => (
                         <div
                             key={stat.title}
-                            className="bg-white rounded-3xl border border-slate-100 p-6 shadow-sm"
+                            className="bg-slate-900 rounded-3xl border border-slate-800 p-6 shadow-xl"
                         >
                             <div className="flex items-start justify-between">
                                 <div>
@@ -252,10 +256,10 @@ export const Dashboard = () => {
 
                 {/* Charts */}
                 <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 mb-8">
-                    <div className="bg-white rounded-3xl border border-slate-100 p-6 shadow-sm">
+                    <div className="bg-slate-900 rounded-3xl border border-slate-800 p-6 shadow-xl">
                         <div className="flex items-center justify-between mb-8">
                             <h3 className="text-2xl font-semibold">Token $ Used Over Time</h3>
-                            <button className="border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-600">
+                            <button className="border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-400">
                                 Daily
                             </button>
                         </div>
@@ -284,15 +288,23 @@ export const Dashboard = () => {
                                     </defs>
 
                                     <CartesianGrid
+                                        stroke="#1E293B"
                                         strokeDasharray="3 3"
                                         vertical={false}
                                     />
 
-                                    <XAxis dataKey="name" />
+                                    <XAxis dataKey="name" stroke="#64748B"
+                                        tick={{ fill: "#94A3B8" }} />
 
-                                    <YAxis />
+                                    <YAxis stroke="#64748B"
+                                        tick={{ fill: "#94A3B8" }} />
 
-                                    <Tooltip />
+                                    <Tooltip contentStyle={{
+                                        backgroundColor: "#0F172A",
+                                        border: "1px solid #334155",
+                                        borderRadius: "12px",
+                                        color: "#fff",
+                                    }} />
 
                                     <Area
                                         type="monotone"
@@ -307,7 +319,7 @@ export const Dashboard = () => {
                         </div>
                     </div>
 
-                    <div className="bg-white rounded-3xl border border-slate-100 p-6 shadow-sm">
+                    <div className="bg-slate-900 rounded-3xl border border-slate-800 p-6 shadow-xl">
                         <h3 className="text-2xl font-semibold mb-8">
                             Token $ by Repository
                         </h3>
@@ -322,9 +334,8 @@ export const Dashboard = () => {
                                             data={repositoryData}
                                             cx="40%"
                                             cy="50%"
-                                            innerRadius={30}
+                                            innerRadius={60}
                                             outerRadius={150}
-                                            paddingAngle={3}
                                             dataKey="value"
                                         />
 
@@ -342,10 +353,10 @@ export const Dashboard = () => {
                                     >
                                         <div
                                             className="h-3 w-3 rounded-full"
-                                            style={{ backgroundColor: repo.color }}
+                                            style={{ backgroundColor: repo.fill }}
                                         />
 
-                                        <span className="text-slate-700 font-medium min-w-[140px]">
+                                        <span className="text-slate-200 font-medium min-w-[140px]">
                                             {repo.name}
                                         </span>
 
@@ -361,7 +372,7 @@ export const Dashboard = () => {
                 </div>
 
                 {/* Table */}
-                <div className="bg-white rounded-3xl border border-slate-100 shadow-sm p-6 overflow-hidden">
+                <div className="bg-slate-900 rounded-3xl border border-slate-800 shadow-xl p-6 overflow-hidden">
                     <div className="flex items-center justify-between mb-6">
                         <h3 className="text-2xl font-semibold">Recently Reviewed Pull Requests</h3>
                     </div>
@@ -369,44 +380,27 @@ export const Dashboard = () => {
                     <div className="overflow-x-auto">
                         <table className="w-full min-w-[1000px]">
                             <thead>
-                                <tr className="text-left text-slate-500 border-b border-slate-100">
+                                <tr className="text-left text-slate-500 border-b border-slate-800">
                                     <th className="pb-4 font-medium">PR</th>
                                     <th className="pb-4 font-medium">Title</th>
                                     <th className="pb-4 font-medium">Repository</th>
                                     <th className="pb-4 font-medium">Author</th>
-                                    <th className="pb-4 font-medium">Reviewer(s)</th>
+                                    {/* <th className="pb-4 font-medium">Reviewer(s)</th> */}
                                     <th className="pb-4 font-medium">Token $ Used</th>
                                     <th className="pb-4 font-medium">Reviewed At</th>
-                                    <th className="pb-4 font-medium">Status</th>
+                                    {/* <th className="pb-4 font-medium">Status</th> */}
                                 </tr>
                             </thead>
 
                             <tbody>
                                 {pullRequests.map((pr) => (
-                                    <tr key={pr.id} className="border-b border-slate-100 last:border-0">
+                                    <tr key={pr.id} className="border-b border-slate-800 last:border-0">
                                         <td className="py-5 text-indigo-600 font-semibold">{pr.id}</td>
-                                        <td className="py-5 font-medium text-slate-700">{pr.title}</td>
-                                        <td className="py-5 text-slate-600">{pr.repo}</td>
-                                        <td className="py-5 text-slate-600">{pr.author}</td>
-                                        <td className="py-5">
-                                            <div className="flex items-center -space-x-2">
-                                                {pr.reviewers.map((reviewer) => (
-                                                    <div
-                                                        key={reviewer}
-                                                        className="h-9 w-9 rounded-full border-2 border-white bg-indigo-100 text-indigo-700 text-xs flex items-center justify-center font-semibold"
-                                                    >
-                                                        {reviewer}
-                                                    </div>
-                                                ))}
-                                            </div>
-                                        </td>
-                                        <td className="py-5 text-slate-700 font-medium">🪙 {pr.coins}</td>
+                                        <td className="py-5 font-medium text-slate-200">{pr.title}</td>
+                                        <td className="py-5 text-slate-400">{pr.repo}</td>
+                                        <td className="py-5 text-slate-400">{pr.author}</td>
+                                        <td className="py-5 text-slate-200 font-medium">🪙 {pr.coins}</td>
                                         <td className="py-5 text-slate-500">{pr.reviewedAt}</td>
-                                        <td className="py-5">
-                                            <span className="bg-emerald-100 text-emerald-700 px-4 py-2 rounded-full text-sm font-medium">
-                                                Reviewed
-                                            </span>
-                                        </td>
                                     </tr>
                                 ))}
                             </tbody>
