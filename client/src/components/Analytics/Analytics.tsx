@@ -9,15 +9,9 @@ import {
     PieChart,
     Pie
 } from 'recharts';
-import {
-    LayoutDashboard,
-    GitPullRequest,
-    FolderGit2,
-    Users
-} from "lucide-react";
-import logo from '../assets/codemedic-icon.png';
-import './Dashboard.css';
-export const Dashboard = () => {
+import Sidebar from '../Sidebar';
+
+export const Analytics = () => {
     const data = [
         { name: 'May 12', coins: 420 },
         { name: 'May 19', coins: 580 },
@@ -62,24 +56,7 @@ export const Dashboard = () => {
             color: 'bg-blue-100 text-blue-600',
         },
     ];
-    const menuItems = [
-        {
-            name: "Analytics",
-            icon: LayoutDashboard,
-        },
-        {
-            name: "Pull Requests",
-            icon: GitPullRequest,
-        },
-        {
-            name: "Repositories",
-            icon: FolderGit2,
-        },
-        {
-            name: "Reviewers",
-            icon: Users,
-        }
-    ];
+
 
     const pullRequests = [
         {
@@ -132,78 +109,7 @@ export const Dashboard = () => {
     return (
         <div className="min-h-screen bg-[#0B1120] flex text-slate-200">
             {/* Sidebar */}
-            <aside className="w-72 bg-gradient-to-b from-[#020617] to-[#0F172A] border-r border-slate-800 text-white flex flex-col justify-between p-6">
-                <div>
-                    <div className="flex items-center gap-3 mb-12">
-                        <div className="h-12 w-12 rounded-2xl bg-black flex items-center justify-center overflow-hidden shadow-lg shadow-black/20">
-                            <img
-                                src={logo}
-                                alt="CodeMedic Logo"
-                                className="h-full w-full object-cover rounded-full"
-                            />
-                        </div>
-                        <div>
-                            <h1 className="text-2xl font-bold">CodeMedic</h1>
-                        </div>
-                    </div>
-
-                    <div className="mb-8">
-                        <p className="text-xs uppercase tracking-[0.2em] text-slate-400 mb-4">
-                            Overview
-                        </p>
-
-                        <nav className="space-y-2">
-                            {menuItems.map((item, index) => {
-                                const Icon = item.icon;
-
-                                return (
-                                    <button
-                                        key={item.name}
-                                        className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl transition-all ${index === 0
-                                            ? "bg-indigo-600 shadow-lg shadow-indigo-600/30"
-                                            : "hover:bg-slate-800"
-                                            }`}
-                                    >
-                                        <Icon size={20} />
-
-                                        <span>{item.name}</span>
-                                    </button>
-                                );
-                            })}
-                        </nav>
-                    </div>
-
-                    <div>
-                        <p className="text-xs uppercase tracking-[0.2em] text-slate-400 mb-4">
-                            System
-                        </p>
-                        <nav className="space-y-2">
-                            {['Settings', 'API Keys'].map((item) => (
-                                <button
-                                    key={item}
-                                    className="w-full flex items-center gap-3 px-4 py-3 rounded-2xl hover:bg-white/5"
-                                >
-                                    <span>⚙️</span>
-                                    <span>{item}</span>
-                                </button>
-                            ))}
-                        </nav>
-                    </div>
-                </div>
-
-                <div className="border-t border-white/10 pt-5 flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                        <div className="h-12 w-12 rounded-full bg-indigo-500 flex items-center justify-center font-semibold">
-                            AD
-                        </div>
-                        <div>
-                            <p className="font-medium">Admin User</p>
-                            <p className="text-sm text-slate-400">admin@codemedic.com</p>
-                        </div>
-                    </div>
-                    <span className="text-slate-400">›</span>
-                </div>
-            </aside>
+            <Sidebar />
 
             {/* Main Content */}
             <main className="flex-1 p-8 overflow-y-auto bg-[#0F172A]">
@@ -419,6 +325,6 @@ export const Dashboard = () => {
 }
 
 
-export default Dashboard;
+export default Analytics;
 
 // Made with Bob
